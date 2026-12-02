@@ -74,4 +74,17 @@ class BlogRepositoryImpl implements BlogRepository {
       return left(Failure(e.message));
     }
   }
+    @override
+  Future<Either<Failure, void>> deleteBlog(String blogId) async {
+    try {
+      if (!await (connectionChecker.isConnected)) {
+        return left(Failure('No internet connection!'));
+      }
+      await blogRemoteDataSource.deleteBlog(blogId);
+      return right(null);
+    } on ServerException catch (e) {
+      return left(Failure(e.message));
+    }
+  }
+
 }

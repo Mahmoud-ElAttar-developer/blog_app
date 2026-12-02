@@ -11,6 +11,8 @@ abstract interface class BlogRemoteDataSource {
     required BlogModel blog,
   });
   Future<List<BlogModel>> getAllBlogs();
+    Future<void> deleteBlog(String blogId);
+
 }
 
 class BlogRemoteDataSourceImpl implements BlogRemoteDataSource {
@@ -70,4 +72,15 @@ class BlogRemoteDataSourceImpl implements BlogRemoteDataSource {
       throw ServerException(e.toString());
     }
   }
+    @override
+  Future<void> deleteBlog(String blogId) async {
+    try {
+      await supabaseClient.from('blogs').delete().eq('id', blogId);
+    } on PostgrestException catch (e) {
+      throw ServerException(e.message);
+    } catch (e) {
+      throw ServerException(e.toString());
+    }
+  }
+
 }

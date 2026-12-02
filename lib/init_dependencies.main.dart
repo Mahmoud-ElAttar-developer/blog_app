@@ -80,11 +80,13 @@ void _initBlog() {
     // Usecases
     ..registerFactory(() => UploadBlog(serviceLocator()))
     ..registerFactory(() => GetAllBlogs(serviceLocator()))
+    ..registerFactory(() => DeleteBlog(serviceLocator()))
     // Bloc
     ..registerLazySingleton(
       () => BlogBloc(
         uploadBlog: serviceLocator(),
         getAllBlogs: serviceLocator(),
+        deleteBlog: serviceLocator(),
       ),
     );
 }
